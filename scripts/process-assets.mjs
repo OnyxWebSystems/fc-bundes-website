@@ -149,6 +149,10 @@ const playerFolders = [
   ["daniel-odhiambo", "DANIEL ODHIAMBO"],
   ["dwang-jackson", "DWANG JACKSON"],
   ["evra-barongo", "EVRA BARONGO"],
+  ["mukii-murugi", "Mukii Murugi"],
+  ["telvin-dudical", "Telvin Dudical"],
+  ["rowland-makati", "Rowland Makati"],
+  ["peter-njuguna", "Peter Njuguna"],
 ];
 
 function fileSlug(name) {
@@ -276,6 +280,19 @@ for (const [slug, dir] of playerFolders) {
     } catch (error) {
       console.log("skip", file, error instanceof Error ? error.message : error);
       continue;
+    }
+    if (slug === "peter-njuguna") {
+      const meta = await sharp(dest).metadata();
+      if (meta.width && meta.height && meta.width > meta.height) {
+        const top = 16;
+        const height = meta.height - top;
+        const width = Math.round((height * 3) / 4);
+        const cropped = await sharp(dest)
+          .extract({ left: 0, top, width, height })
+          .webp({ quality: 82 })
+          .toBuffer();
+        await fs.promises.writeFile(dest, cropped);
+      }
     }
     console.log("wrote", path.relative(root, dest));
   }

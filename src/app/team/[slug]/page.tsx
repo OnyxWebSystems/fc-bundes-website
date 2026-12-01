@@ -16,6 +16,9 @@ const secondFrame: Record<string, string> = {
   "daniel-odhiambo": "/players/daniel-odhiambo/pic-2.webp",
   "dwang-jackson": "/players/dwang-jackson/pic-2.webp",
   "evra-barongo": "/players/evra-barongo/pic-2.webp",
+  "mukii-murugi": "/players/mukii-murugi/mukii2.webp",
+  "telvin-dudical": "/players/telvin-dudical/telvin.webp",
+  "rowland-makati": "/players/rowland-makati/row-2.webp",
 };
 
 export function generateStaticParams() {
